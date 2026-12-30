@@ -1,0 +1,9 @@
+{
+  "name": "visits-app",
+  "version": "1.2.0",
+  "main": "server.js",
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongodb": "^7.0.0"
+  }
+}

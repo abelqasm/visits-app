@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: visit-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: visit
+  template:
+    metadata:
+      labels:
+        app: visit
+    spec:
+      containers:
+      - name: visit-pod
+        image: visit-app:1.3
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "500m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        ports:
+        - containerPort: 3000
+        envFrom:
+          - configMapRef:
+              name: visit-configmap
+          - secretRef:
+              name: mongo-secret
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: visit-service
+spec:
+  type: ClusterIP
+  selector:
+    app: visit
+  ports:
+  - port: 80
+    targetPort: 3000

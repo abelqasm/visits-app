@@ -1,0 +1,13 @@
+visits:
+  image: visit-app:1.3
+  replicas: 2
+  resources:
+    cpu: 500m
+
+mongo:
+  image: mongo:8
+  password: password
+  storage: 1Gi
+
+ingress:
+  host: dev.visits.local
